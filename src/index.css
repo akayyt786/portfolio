@@ -1,0 +1,56 @@
+@import url('https://fonts.cdnfonts.com/css/benguiat');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', sans-serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    --color-accent: #a259ff;
+    --color-accent-hover: #c084fc;
+  }
+
+  /* Global hardware acceleration for smoother animations */
+  * {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  body {
+    @apply bg-primary text-white;
+  }
+}
+
+@media (pointer: fine) {
+  body {
+    cursor: none;
+  }
+
+  a,
+  button,
+  .cursor-pointer {
+    cursor: none;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400;
+  }
+
+  .text-gradient-purple {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent to-accent-hover;
+  }
+
+  .font-stranger {
+    font-family: 'Benguiat', serif;
+    text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+    /* Optional: add a subtle glow */
+  }
+}

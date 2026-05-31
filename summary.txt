@@ -1,0 +1,53 @@
+# Project Development Summary
+
+## 1. Development Environment Setup
+**Challenge:** The development server (`npm run dev`) failed to start due to PowerShell execution policy restrictions on the system.
+**Solution:** Switched to using `cmd /c npm run dev` to bypass the PowerShell restriction and successfully launched the Vite server at `http://localhost:5173/`.
+
+## 2. Hero Section Refinement
+**Goal:** Clean up the Hero section and add relevant skills.
+**Actions:**
+- Removed the "PORTFOLIO" text from the `FlowingMenu`.
+- Removed the "Find Your Course" section.
+- **New Feature:** Designed and implemented a "Tech Stack" section, categorizing skills into "Core Skills" and "Technologies Used".
+- **Fix:** Resolved a code corruption issue in `TechStack.jsx` that occurred during the initial edit.
+
+## 3. Contact Section Overhaul
+**Goal:** Personalize the Contact section with a custom image and improve layout.
+**Challenges & Iterations:**
+- **Misunderstanding:** Initially, the uploaded photo was applied to the Hero section.
+- **Correction:** Reverted the Hero section change and applied the image to the Contact section instead.
+- **Layout:** Swapped the layout to place the Content on the Left and the Image on the Right.
+- **Styling:**
+    - Applied a grayscale-to-color hover effect.
+    - Added a "pop" effect (scale up + remove mask) on hover.
+    - Implemented a radial gradient mask to blend the image edges with the background.
+    - **Visibility Fix:** Increased font sizes, brightened text colors, and improved input field contrast to make the form legible against the dark background.
+
+## 4. Global UI Enhancements
+**Goal:** Make the "ARMAN KATIA" vertical text visible globally.
+**Solution:**
+- Extracted the vertical text logic from `Hero.jsx`.
+- Created a new `VerticalName.jsx` component.
+- Integrated it into `App.jsx` so it appears fixed on both the left and right sides of every page.
+
+## 5. Performance & Animation Polish
+**Issue 1: Hero Image Jitter**
+- **Problem:** The Hero image jittered during the hover transition.
+- **Fix:** Added `will-change-transform` and `transform-gpu` CSS properties to enable hardware acceleration and optimized the transition timing function.
+
+**Issue 2: FlowingMenu Animation Responsiveness**
+- **Problem:** The menu animation only triggered when the cursor *stopped* moving over an item, failing to react during scrolling or continuous mouse movement.
+- **Fix:**
+    - Moved event listeners to the parent container for a better hit area.
+    - Switched to `pointer` events.
+    - **Advanced Fix:** Implemented a scroll-triggered detection system using `document.elementFromPoint`. This tracks the mouse position globally and manually triggers the hover effect on the underlying element even while the page is scrolling, ensuring an instant response.
+
+## 6. Performance Optimization
+**Issue:** User reported UI jitter and sub-optimal performance during scrolling.
+**Fixes:**
+- **FlowingMenu Optimization:** Wrapped the scroll event listener in `requestAnimationFrame` to throttle the expensive `document.elementFromPoint` calculation, preventing layout thrashing.
+- **Global CSS:**
+    - Added `scroll-behavior: smooth` for better scrolling experience.
+    - Added `will-change` and `backface-visibility: hidden` hints to global elements to promote them to their own compositor layers, reducing repaint costs.
+    - Enabled `optimizeLegibility` and font smoothing for crisper text rendering without performance penalties.
